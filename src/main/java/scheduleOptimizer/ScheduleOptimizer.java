@@ -1,3 +1,5 @@
+package scheduleOptimizer;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -17,7 +19,7 @@ public class ScheduleOptimizer {
     private ArrayList<Activity> activities;
     private int weeklyHoursLimit;
     private int dailyEnergyLimit;
-    /*memoList contains the subproblem solutions for each State and the maximum amount of
+    /*memoList contains the subproblem solutions for each scheduleOptimizer.State and the maximum amount of
     future value that can be obtained when at that state*/
     private HashMap<State, Integer> memoList;
 
@@ -29,8 +31,8 @@ public class ScheduleOptimizer {
     }
 
     /**
-     * setProblem sets the values of ScheduleOptimizer as defined by the given scheduling problem
-     * @param problem SchedulingProblem being solved
+     * setProblem sets the values of scheduleOptimizer.ScheduleOptimizer as defined by the given scheduling problem
+     * @param problem scheduleOptimizer.SchedulingProblem being solved
      */
     public void setProblem(SchedulingProblem problem) {
         this.activities = problem.getActivities();
@@ -40,12 +42,24 @@ public class ScheduleOptimizer {
         memoList.clear();
     }
 
+    public int getWeeklyHoursLimit(){
+        return weeklyHoursLimit;
+    }
+
+    public int getDailyEnergyLimit(){
+        return dailyEnergyLimit;
+    }
+
+    public ArrayList<Activity> getActivities(){
+        return new ArrayList<>(activities);
+    }
+
 
     /**
      * optimize uses the recursive optimization strategy to solve the scheduling problem
      *
      * @param currentState the current state at which we are trying to solve the problem
-     * @return ScheduleResult the result of using the optimization algorithm to solve the problem
+     * @return scheduleOptimizer.ScheduleResult the result of using the optimization algorithm to solve the problem
      */
     public ScheduleResult optimize(State currentState) {
         int bestValue = Integer.MIN_VALUE;
@@ -55,7 +69,7 @@ public class ScheduleOptimizer {
             if (memoList.containsKey(currentState)) {
                 /*if the solution is in the memolist, get the value already calculated*/
                 int value = memoList.get(currentState);
-                /*return a new ScheduleResult containing this value*/
+                /*return a new scheduleOptimizer.ScheduleResult containing this value*/
                 return new ScheduleResult(value, new ArrayList<Activity>());
             } else {
                 /*check if on the last day (base case #1)*/
@@ -65,14 +79,16 @@ public class ScheduleOptimizer {
                     int[] progress = currentState.getRequirementProgress();
                     /*check if all requirements have been met*/
                     for (int i = 0; i < activities.size(); i++) {
-                        /*if one of the requirements has not been met, return a new ScheduleResult with
+                        /*if one of the requirements has not been met, return a new scheduleOptimizer.ScheduleResult with
                          * a very small value*/
                         if (progress[i] < activities.get(i).getMinHours()) {
+                            memoList.put(currentState, Integer.MIN_VALUE);
                             return new ScheduleResult(Integer.MIN_VALUE, new ArrayList<Activity>());
                         }
                     }
-                    /*if all the requirements have been met, return a new ScheduleResult with a value of 0
+                    /*if all the requirements have been met, return a new scheduleOptimizer.ScheduleResult with a value of 0
                     as no more value can be obtained*/
+                    memoList.put(currentState, 0);
                     return new ScheduleResult(0, new ArrayList<Activity>());
                 }
                 /*check if out of hours remaining (base case #2)*/
@@ -80,13 +96,15 @@ public class ScheduleOptimizer {
                     /*if so, check if all requirements have been met*/
                     int[] progress = currentState.getRequirementProgress();
                     for (int i = 0; i < activities.size(); i++) {
-                        /*if one of the requirements has not been met, return a new ScheduleResult with
+                        /*if one of the requirements has not been met, return a new scheduleOptimizer.ScheduleResult with
                          * a very small value*/
                         if (progress[i] < activities.get(i).getMinHours()) {
+                            memoList.put(currentState, Integer.MIN_VALUE);
                             return new ScheduleResult(Integer.MIN_VALUE, new ArrayList<Activity>());
                         }
                     }
-                    /*if all requirements have been met, return a new ScheduleResult with value of 0*/
+                    /*if all requirements have been met, return a new scheduleOptimizer.ScheduleResult with value of 0*/
+                    memoList.put(currentState,0);
                     return new ScheduleResult(0, new ArrayList<Activity>());
                 }
 
@@ -96,7 +114,7 @@ public class ScheduleOptimizer {
                     if (currentState.getRemainingEnergy() == 0) {
                         /*if so, get new state for the next day, resetting the energy to the daily amount*/
                         State next = new State(currentState.getDay() + 1, currentState.getRemainingHours(), dailyEnergyLimit, currentState.getRequirementProgress());
-                        /*create a new ScheduleResult that stores result of calling optimize on the new state*/
+                        /*create a new scheduleOptimizer.ScheduleResult that stores result of calling optimize on the new state*/
                         ScheduleResult result= optimize(next);
                         /*add this result to the memo list*/
                         memoList.put(currentState, result.getMaxValue());
@@ -147,7 +165,7 @@ public class ScheduleOptimizer {
                         }
                         /*add the current state and the value it creates to the memolist*/
                         memoList.put(currentState, bestValue);
-                        /*return a new ScheduleResult with this value*/
+                        /*return a new scheduleOptimizer.ScheduleResult with this value*/
                         return new ScheduleResult(bestValue, new ArrayList<Activity>());
                     }
                 }
@@ -155,6 +173,7 @@ public class ScheduleOptimizer {
             }
 
         }
+        memoList.put(currentState, Integer.MIN_VALUE);
         return new ScheduleResult(Integer.MIN_VALUE, new ArrayList<Activity>());
 
     }
@@ -221,7 +240,7 @@ public class ScheduleOptimizer {
 
     /**
      * solves a scheduling problem beginning at a starting state
-     * @return ScheduleResult containing the max value calculated and the list of activities completed
+     * @return scheduleOptimizer.ScheduleResult containing the max value calculated and the list of activities completed
      */
     public ScheduleResult solve(){
         /*create a starting state*/

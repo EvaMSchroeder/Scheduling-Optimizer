@@ -1,3 +1,6 @@
+package scheduleOptimizer;
+
+
 /**
  * Scheduling problem describes the problem we're attempting to solve using the schedule optimizer
  * <p>

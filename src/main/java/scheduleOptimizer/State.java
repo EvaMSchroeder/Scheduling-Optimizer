@@ -1,7 +1,10 @@
+package scheduleOptimizer;
+
+
 /**
- * State stores the information regarding the current state of the program
+ * scheduleOptimizer.State stores the information regarding the current state of the program
  * <p>
- *     State contains a number representing the current day of the week, the number of hours left in the week to complete
+ *     scheduleOptimizer.State contains a number representing the current day of the week, the number of hours left in the week to complete
  *     activities, the amount of energy left for the day, and an array tracking the progress made towards completing
  *     various activity requirements
  * </p>
@@ -50,7 +53,7 @@ public class State {
     }
 
     /**
-     * equals method determines whether two objects have the same State information
+     * equals method determines whether two objects have the same scheduleOptimizer.State information
      * @param o   the reference object with which to compare.
      * @return boolean true if the two objects are equal, otherwise false
      */

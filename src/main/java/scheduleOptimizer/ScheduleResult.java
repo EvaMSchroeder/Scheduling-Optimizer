@@ -1,3 +1,6 @@
+package scheduleOptimizer;
+
+
 /**
  * Schedule Result uses the schedule optimization algorithm to solve a given scheduling problem
  *

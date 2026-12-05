@@ -1,7 +1,10 @@
+package scheduleOptimizer;
+
+
 /**
- * Activity class describes an activity
+ * scheduleOptimizer.Activity class describes an activity
  * <p>
- *  *Activity has a name, a value earned by completing the activity, a number of
+ *  *scheduleOptimizer.Activity has a name, a value earned by completing the activity, a number of
  *  * hours required to complete the activity, an amount of energy required to complete the activity, and a number of
  *  * hours that must be spent on the activity
  * </p>
