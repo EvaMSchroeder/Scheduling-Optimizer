@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="scheduleOptimizer.ScheduleOptimizerTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-05T21:34:28.964Z" hostname="DESKTOP-63H7JOD" time="0.025">
+  <properties/>
+  <testcase name="testRequirementSatisfied()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.005"/>
+  <testcase name="testChoosesBestActivity()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.001"/>
+  <testcase name="testSingleActivityChosen()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.001"/>
+  <testcase name="testNoHoursRemaining()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.001"/>
+  <testcase name="testNoActivityPossible()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.001"/>
+  <testcase name="testEndOfWeekRequirementsNotMet()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.0"/>
+  <testcase name="testOutOfEnergyGoToNextDay()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.002"/>
+  <testcase name="testSolveReturnsActivityList()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.001"/>
+  <testcase name="testActivityCanBeRepeated()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.001"/>
+  <testcase name="testFollowsEnergyConstraint()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.0"/>
+  <testcase name="testEndOfWeekRequirementsMet()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.001"/>
+  <testcase name="testSetProblem()" classname="scheduleOptimizer.ScheduleOptimizerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
