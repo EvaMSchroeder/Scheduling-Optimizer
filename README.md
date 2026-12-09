@@ -42,4 +42,4 @@ The Scheduling Optimizer program is a Java application that creates an optimal w
     -No hours remaining\
     -Out of energy\
     -Best activity selection\
-    -Memoization correctness\
+    -Memoization correctness
