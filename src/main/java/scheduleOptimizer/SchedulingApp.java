@@ -14,9 +14,9 @@ public class SchedulingApp {
         int activitiesNum= scanner.nextInt();
 
         ArrayList<Activity> inputActivities= new ArrayList<>();
-        scanner.nextLine();
         /*create activities*/
         for(int i=0;i<activitiesNum;i++){
+            scanner.nextLine();
             System.out.println("Enter activity " + (i+1) +" name: ");
             String activityName= scanner.nextLine();
             System.out.println("Enter activity value: ");
@@ -33,7 +33,6 @@ public class SchedulingApp {
         SchedulingProblem inputProblem= new SchedulingProblem(inputActivities, weeklyHourLimit, dailyEnergyLimit);
         ScheduleOptimizer inputOptimizer= new ScheduleOptimizer();
         inputOptimizer.setProblem(inputProblem);
-
 
         /*run optimization*/
         ScheduleResult inputResult= inputOptimizer.solve();

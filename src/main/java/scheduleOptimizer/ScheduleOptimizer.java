@@ -19,7 +19,7 @@ public class ScheduleOptimizer {
     private ArrayList<Activity> activities;
     private int weeklyHoursLimit;
     private int dailyEnergyLimit;
-    /*memoList contains the subproblem solutions for each scheduleOptimizer.State and the maximum amount of
+    /*memoList contains the subproblem solutions for each state and the maximum amount of
     future value that can be obtained when at that state*/
     private HashMap<State, Integer> memoList;
 

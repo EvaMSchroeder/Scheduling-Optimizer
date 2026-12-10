@@ -39,5 +39,10 @@ public class Activity {
         return minHours;
     }
 
+    @Override
+    public String toString(){
+        return "activity: "+ getName()+" ";
+    }
+
 }
 
